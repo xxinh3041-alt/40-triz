@@ -1,0 +1,203 @@
+/* Giao diện tổng thể */
+body {
+    background-color: #18181b;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+.scratch-app {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+h2 {
+    font-size: 13px;
+    color: #a0a0a5;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* --- BÊN TRÁI: KHO KHỐI LỆNH --- */
+.sidebar {
+    width: 490px; 
+    min-width: 460px;
+    background-color: #202024;
+    border-right: 2px solid #2d2d30;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.palette-zone {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* --- BÊN PHẢI: KHU VỰC LẮP GHÉP (HỖ TRỢ DỌC + NGANG) --- */
+.main-workspace {
+    flex: 1;
+    background-color: #111113;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.drop-zone {
+    flex: 1;
+    background-color: #1e1e21;
+    border: 2px dashed #3a3a3e;
+    border-radius: 8px;
+    padding: 20px;
+    
+    /* Đổi sang hiển thị Flex dạng hàng, cho phép tự rớt dòng khi đẩy */
+    display: flex;
+    flex-flow: row wrap; 
+    align-content: flex-start;
+    align-items: center;
+    gap: 8px 4px; /* Khoảng cách hàng dọc là 8px, hàng ngang sát nhau 4px */
+    
+    overflow-y: auto;
+    position: relative;
+}
+
+.placeholder-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #52525b;
+    font-size: 14px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* --- ĐỊNH DẠNG KHỐI LỆNH SCRATCH LINH HOẠT --- */
+.scratch-block {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-block; /* Chuyển sang inline-block để có thể xếp cạnh nhau */
+    white-space: nowrap;
+    padding: 10px 30px 14px 20px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: grab;
+    user-select: none;
+    
+    /* Thiết kế mấu nối đa hướng hoặc bo tròn phẳng để ghép ngang dọc đều mượt */
+    clip-path: polygon(
+        0px 0px, 
+        15px 0px, 20px 4px, 35px 4px, 40px 0px, 
+        100% 0px, 
+        100% calc(100% - 4px), 
+        40px calc(100% - 4px), 35px 100%, 20px 100%, 15px calc(100% - 4px), 
+        0px calc(100% - 4px)
+    );
+}
+
+/* Khi ở kho lệnh bên trái: ép rộng 100% dễ nhìn */
+.palette-zone .scratch-block {
+    width: 100%;
+}
+
+/* Khi đã thả vào vùng ráp bên phải: tự co theo độ dài chữ để ghép ngang */
+.drop-zone .scratch-block {
+    width: max-content; 
+    max-width: 480px;
+}
+
+/* --- KHỐI NGẮT DÒNG ĐẶC BIỆT (Để ép các khối sau xuống hàng mới nếu muốn kết nối dọc) --- */
+.block-row-break {
+    width: 100% !important;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    pointer-events: none;
+}
+
+.block-content {
+    display: table;
+    width: 100%;
+}
+
+.block-cell {
+    display: table-cell;
+    vertical-align: middle;
+    padding-right: 6px;
+}
+
+.scratch-block.dragging {
+    opacity: 0.4;
+    cursor: grabbing;
+}
+
+.block-label { opacity: 0.8; font-size: 11px; text-transform: uppercase; }
+.block-text { color: #ffffff; white-space: nowrap; }
+
+/* CÁC Ô INPUT */
+.scratch-input {
+    background-color: #ffffff;
+    color: #1e1e21;
+    border: none;
+    outline: none;
+    padding: 3px 6px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: bold;
+    box-sizing: border-box;
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.2);
+}
+
+.scratch-input:focus {
+    background-color: #fff9e6;
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.3), 0 0 0 2px #ffab19;
+}
+
+.input-id { width: 30px; text-align: center; }
+.input-en { width: 100px; font-style: italic; }
+.input-name { width: 140px; border-radius: 6px; }
+
+/* NÚT XÓA KHỐI LỆNH */
+.block-delete-btn {
+    position: absolute;
+    right: 8px;
+    top: calc(50% - 9px);
+    width: 18px;
+    height: 18px;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 16px;
+    font-size: 11px;
+    cursor: pointer;
+    display: none;
+}
+
+.block-delete-btn:hover { background-color: #e64d67; }
+.drop-zone .block-delete-btn { display: block; }
+
+/* Màu sắc phân nhóm */
+.group-1 { background-color: #4c97ff; border-left: 5px solid #3373cc; }
+.group-2 { background-color: #9966ff; border-left: 5px solid #774dcb; }
+.group-3 { background-color: #cf63cf; border-left: 5px solid #b84cb8; }
+.group-4 { background-color: #ffab19; border-left: 5px solid #cf8b17; }
+.group-5 { background-color: #4cbfe6; border-left: 5px solid #2e8eb8; }
+.group-6 { background-color: #ff6680; border-left: 5px solid #e64d67; }
+
+/* --- KHỐI TIỆN ÍCH NGẮT DÒNG (Màu xám) --- */
+.group-break { background-color: #5b5b63; border-left: 5px solid #404046; }
